@@ -235,17 +235,7 @@ export function RegistrationPage() {
             ? 'Free Admission Ticket · Online Priority Access'
             : 'Tiket Masuk Gratis · Prioritas Akses Online'
         }
-        title={
-          isEn ? (
-            <>
-              Visitor <span className="text-[#FFD166]">Registration</span>
-            </>
-          ) : (
-            <>
-              Pendaftaran <span className="text-[#FFD166]">Pengunjung</span>
-            </>
-          )
-        }
+        title={isEn ? 'Visitor Registration' : 'Pendaftaran Pengunjung'}
         description={
           isEn
             ? 'Fill out the form below to receive your official registration pass (e-ticket). Up to 5 people can be registered in one submission.'

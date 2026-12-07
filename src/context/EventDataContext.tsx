@@ -87,14 +87,61 @@ function loadAgendaWithoutBallroom(): ManagedAgendaItem[] {
     STORAGE_KEYS.agenda,
     DEFAULT_AGENDA_ITEMS
   );
-  return stored.map((item) => ({
-    ...item,
-    location: item.location
-      .replace(/Swasana Lippo Kuningan Ballroom/gi, 'Swasana Lippo Kuningan')
-      .replace(/Swasana Ballroom/gi, 'Swasana Lippo Kuningan')
-      .replace(/Foyer Ballroom/gi, 'Foyer Swasana Lippo Kuningan')
-      .replace(/\s*Ballroom\b/gi, ''),
-  }));
+  return stored
+    .filter((item) => {
+      if (
+        item.id === 'day1-8' &&
+        item.title === 'Penutupan Edunation Day 1'
+      ) {
+        return false;
+      }
+      if (
+        item.id === 'day2-7' &&
+        item.title === 'Penutupan Edunation Day 2'
+      ) {
+        return false;
+      }
+      return true;
+    })
+    .map((item) => {
+      let nextTime = item.time;
+      let nextTitle = item.title;
+      let nextDescription = item.description;
+
+      if (
+        (item.id === 'day1-1' || item.id === 'day2-1' || item.id === 'day3-1') &&
+        item.time === '08.30 - 09.00'
+      ) {
+        nextTime = '08.30';
+      }
+
+      if (
+        item.id === 'day1-6' &&
+        item.title === 'Tes Minat Bakat Gratis Sesi 1'
+      ) {
+        nextTitle = 'Tes Minat Bakat Sesi 1';
+      }
+
+      if (
+        item.id === 'day3-7' &&
+        item.title === 'Penutupan Edunation Day 3'
+      ) {
+        nextTitle = 'Penutupan Resmi EDUNATION 2027';
+        nextDescription = 'Selesai rangkaian acara 3 hari EDUNATION 2027';
+      }
+
+      return {
+        ...item,
+        time: nextTime,
+        title: nextTitle,
+        description: nextDescription,
+        location: item.location
+          .replace(/Swasana Lippo Kuningan Ballroom/gi, 'Swasana Lippo Kuningan')
+          .replace(/Swasana Ballroom/gi, 'Swasana Lippo Kuningan')
+          .replace(/Foyer Ballroom/gi, 'Foyer Swasana Lippo Kuningan')
+          .replace(/\s*Ballroom\b/gi, ''),
+      };
+    });
 }
 
 function loadRegistrationsClean(): RegistrationRecord[] {

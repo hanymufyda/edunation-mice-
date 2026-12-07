@@ -43,8 +43,8 @@ export function Footer({
     { id: 'beranda', labelId: 'Beranda & About', labelEn: 'Home & About' },
     {
       id: 'agenda',
-      labelId: 'Pengisi Acara & Agenda',
-      labelEn: 'Speakers & Agenda',
+      labelId: 'Pengisi Acara & Rundown',
+      labelEn: 'Speakers & Rundown',
     },
     {
       id: 'universitas',
@@ -53,7 +53,7 @@ export function Footer({
     },
     { id: 'pendaftaran', labelId: 'Pendaftaran', labelEn: 'Registration' },
     { id: 'faq', labelId: 'FAQ', labelEn: 'FAQ' },
-    { id: 'kontak', labelId: 'Contact Us', labelEn: 'Contact Us' },
+    { id: 'kontak', labelId: 'Hubungi Kami', labelEn: 'Contact Us' },
   ];
 
   return (

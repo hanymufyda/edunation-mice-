@@ -4,10 +4,8 @@ import {
   CheckCircle2,
   Copy,
   ExternalLink,
-  Instagram,
   Mail,
   MapPin,
-  MessageCircle,
   MessageSquare,
   Phone,
   Send,
@@ -19,6 +17,80 @@ import { EVENT_INFO } from '../data/eventData';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { SubPageHeader } from '../components/SubPageHeader';
 import { WaveDivider } from '../components/WaveDivider';
+
+function WhatsAppLogoSvg({ className = 'w-5 h-5' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.438-.531.078-1.203.109-1.953-.125-.453-.141-1.031-.328-1.766-.641-3.109-1.344-5.141-4.484-5.297-4.688-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.312.609-.391.813-.391.203 0 .406 0 .594.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.094.203-.156.328-.313.516-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.797-.938 1.016-1.25.219-.313.422-.266.719-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z" />
+    </svg>
+  );
+}
+
+function GmailLogoSvg({ className = 'w-6 h-6' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <path
+        d="M2 17.5V8.5l4.5 3.4V19H3.5A1.5 1.5 0 0 1 2 17.5Z"
+        fill="#4285F4"
+      />
+      <path
+        d="M17.5 19v-7.1L22 8.5v9A1.5 1.5 0 0 1 20.5 19H17.5Z"
+        fill="#34A853"
+      />
+      <path
+        d="M17.5 11.9V6.57l.82-.61A2.3 2.3 0 0 1 22 7.8v.7l-4.5 3.4Z"
+        fill="#FBBC05"
+      />
+      <path
+        d="M6.5 11.9V6.57L12 10.7l5.5-4.13v5.33L12 16l-5.5-4.1Z"
+        fill="#EA4335"
+      />
+      <path
+        d="M2 8.5v-.7A2.3 2.3 0 0 1 5.68 5.96L6.5 6.57V11.9L2 8.5Z"
+        fill="#C5221F"
+      />
+    </svg>
+  );
+}
+
+function InstagramLogoSvg({ className = 'w-5 h-5' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <rect
+        x="2.5"
+        y="2.5"
+        width="19"
+        height="19"
+        rx="5.5"
+        stroke="currentColor"
+        strokeWidth="2.1"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="4.3"
+        stroke="currentColor"
+        strokeWidth="2.1"
+      />
+      <circle cx="17.3" cy="6.7" r="1.25" fill="currentColor" />
+    </svg>
+  );
+}
 
 export function ContactPage() {
   const { language } = useLanguage();
@@ -81,11 +153,7 @@ export function ContactPage() {
     <div>
       <SubPageHeader
         eyebrow={isEn ? 'Information Services' : 'Layanan Informasi'}
-        title={
-          <>
-            Contact <span className="text-[#FFD166]">Us</span>
-          </>
-        }
+        title={isEn ? 'Contact Us' : 'Hubungi Kami'}
         description={
           isEn
             ? 'Find more information about EDUNATION 2027 through our official communication channels.'
@@ -157,7 +225,7 @@ export function ContactPage() {
 
                     {/* Prominent WhatsApp Icon Badge */}
                     <div className="w-12 h-12 rounded-2xl bg-[#00A896] text-white flex items-center justify-center shrink-0 shadow-[0_10px_24px_-8px_rgba(0,168,150,0.65)] ring-4 ring-white/10">
-                      <MessageCircle className="w-6 h-6" />
+                      <WhatsAppLogoSvg className="w-6 h-6" />
                     </div>
                   </div>
 
@@ -182,7 +250,7 @@ export function ContactPage() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#FFD166] hover:bg-[#ffc642] text-[#1B365D] font-bold text-sm transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap min-h-[44px] shadow-sm"
                   >
-                    <MessageCircle className="w-4 h-4" />
+                    <WhatsAppLogoSvg className="w-4 h-4 shrink-0" />
                     <span>
                       {isEn
                         ? 'Chat on WhatsApp Now'
@@ -198,8 +266,8 @@ export function ContactPage() {
             <ScrollReveal className="h-full" delay={90}>
               <div className="group h-full rounded-3xl bg-white border border-[#1B365D]/12 border-t-4 border-t-[#00A896] p-7 flex flex-col justify-between gap-5 shadow-[0_14px_32px_-18px_rgba(27,54,93,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#00A896]/45 hover:shadow-[0_24px_46px_-18px_rgba(0,168,150,0.25)]">
                 <div className="space-y-3">
-                  <div className="w-12 h-12 rounded-full bg-[#00A896] text-white flex items-center justify-center shadow-sm ring-4 ring-[#00A896]/15 transition-transform duration-300 group-hover:scale-105">
-                    <Mail className="w-5 h-5" />
+                  <div className="w-12 h-12 rounded-full bg-white border border-[#00A896]/25 flex items-center justify-center shadow-sm ring-4 ring-[#00A896]/15 transition-transform duration-300 group-hover:scale-105">
+                    <GmailLogoSvg className="w-6 h-6" />
                   </div>
                   <h3 className="font-display font-bold text-lg text-[#1B365D]">
                     Email
@@ -239,10 +307,10 @@ export function ContactPage() {
 
             {/* Instagram Card */}
             <ScrollReveal className="h-full" delay={180}>
-              <div className="group h-full rounded-3xl bg-white border border-[#1B365D]/12 border-t-4 border-t-[#FF6B00] p-7 flex flex-col justify-between gap-5 shadow-[0_14px_32px_-18px_rgba(27,54,93,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#FF6B00]/45 hover:shadow-[0_24px_46px_-18px_rgba(255,107,0,0.22)]">
+              <div className="group h-full rounded-3xl bg-white border border-[#1B365D]/12 border-t-4 border-t-[#00A896] p-7 flex flex-col justify-between gap-5 shadow-[0_14px_32px_-18px_rgba(27,54,93,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#00A896]/45 hover:shadow-[0_24px_46px_-18px_rgba(0,168,150,0.25)]">
                 <div className="space-y-3">
-                  <div className="w-12 h-12 rounded-full bg-[#FF6B00] text-white flex items-center justify-center shadow-sm ring-4 ring-[#FF6B00]/15 transition-transform duration-300 group-hover:scale-105">
-                    <Instagram className="w-5 h-5" />
+                  <div className="w-12 h-12 rounded-full bg-[#00A896] text-white flex items-center justify-center shadow-sm ring-4 ring-[#00A896]/15 transition-transform duration-300 group-hover:scale-105">
+                    <InstagramLogoSvg className="w-5.5 h-5.5" />
                   </div>
                   <h3 className="font-display font-bold text-lg text-[#1B365D]">
                     Instagram
@@ -255,7 +323,7 @@ export function ContactPage() {
                   href={EVENT_INFO.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-bold text-[#FF6B00] hover:text-[#1B365D] transition-colors"
+                  className="inline-flex items-center gap-2 text-sm font-bold text-[#00A896] hover:text-[#1B365D] transition-colors"
                 >
                   <span>{isEn ? 'Open Instagram' : 'Buka Instagram'}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -388,7 +456,7 @@ export function ContactPage() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="lg:col-span-7 rounded-3xl bg-white border border-[#1B365D]/12 border-t-4 border-t-[#FF6B00] p-7 sm:p-9 space-y-5 shadow-[0_14px_34px_-18px_rgba(27,54,93,0.16)]"
+              className="lg:col-span-7 rounded-3xl bg-white border border-[#1B365D]/12 border-t-4 border-t-[#00A896] p-7 sm:p-9 space-y-5 shadow-[0_14px_34px_-18px_rgba(27,54,93,0.16)]"
             >
               <div>
                 <h2 className="font-display font-bold text-xl sm:text-2xl text-[#1B365D]">

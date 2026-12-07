@@ -318,14 +318,14 @@ export function HeroStudentBoyCutout({
                 : 'Siswa SMA Indonesia berseragam putih abu-abu membawa buku'
             }
             className={`w-auto object-contain drop-shadow-[0_14px_22px_rgba(8,20,38,0.45)] ${
-              compact ? 'h-[130px] sm:h-[145px]' : 'h-[215px] xl:h-[245px]'
+              compact ? 'h-[115px] sm:h-[130px]' : 'h-[215px] xl:h-[245px]'
             }`}
           />
         ) : (
           <div
             className={
               compact
-                ? 'h-[130px] sm:h-[145px] aspect-[288/858]'
+                ? 'h-[115px] sm:h-[130px] aspect-[288/858]'
                 : 'h-[215px] xl:h-[245px] aspect-[288/858]'
             }
           />
@@ -488,14 +488,14 @@ export function HeroStudentGirlCutout({
                 : 'Siswi SMA Indonesia berseragam putih abu-abu membawa buku'
             }
             className={`w-auto object-contain drop-shadow-[0_14px_22px_rgba(8,20,38,0.45)] ${
-              compact ? 'h-[130px] sm:h-[145px]' : 'h-[215px] xl:h-[245px]'
+              compact ? 'h-[115px] sm:h-[130px]' : 'h-[215px] xl:h-[245px]'
             }`}
           />
         ) : (
           <div
             className={
               compact
-                ? 'h-[130px] sm:h-[145px] aspect-[282/836]'
+                ? 'h-[115px] sm:h-[130px] aspect-[282/836]'
                 : 'h-[215px] xl:h-[245px] aspect-[282/836]'
             }
           />

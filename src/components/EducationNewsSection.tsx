@@ -4,37 +4,20 @@ import { useEventData } from '../context/EventDataContext';
 import { useLanguage } from '../context/LanguageContext';
 import { ScrollReveal } from './ScrollReveal';
 
+const UNIFIED_NEWS_CARD_STYLE = {
+  topAccent: 'border-t-4 border-t-[#00A896]',
+  cardBgClass:
+    'bg-white border-[#E2E8F0] hover:border-[#00A896] hover:shadow-[0_24px_48px_-18px_rgba(0,168,150,0.22)]',
+  iconBadgeClass:
+    'bg-[#1B365D] text-white shadow-[0_8px_18px_-4px_rgba(27,54,93,0.42)]',
+  badgeClass: 'bg-[#00A896]/12 text-[#0F766E] border border-[#00A896]/30',
+  sourceClass: 'text-[#1B365D]',
+} as const;
+
 const CARD_STYLES = [
-  {
-    topAccent: 'border-t-4 border-t-[#00A896]',
-    cardBgClass:
-      'bg-gradient-to-br from-white via-[#F4FFFD] to-[#E3FAF6] border-[#00A896]/25 hover:border-[#00A896] hover:shadow-[0_28px_54px_-16px_rgba(0,168,150,0.34)]',
-    iconBadgeClass:
-      'bg-[#00A896] text-white shadow-[0_8px_18px_-4px_rgba(0,168,150,0.6)]',
-    badgeClass: 'bg-[#00A896]/14 text-[#0F766E] border border-[#00A896]/35',
-    sourceClass: 'text-[#0F766E]',
-    glowOrbClass: 'bg-[#00A896]/12',
-  },
-  {
-    topAccent: 'border-t-4 border-t-[#FF6B00]',
-    cardBgClass:
-      'bg-gradient-to-br from-white via-[#FFF9F4] to-[#FFEDE0] border-[#FF6B00]/25 hover:border-[#FF6B00] hover:shadow-[0_28px_54px_-16px_rgba(255,107,0,0.3)]',
-    iconBadgeClass:
-      'bg-[#FF6B00] text-white shadow-[0_8px_18px_-4px_rgba(255,107,0,0.6)]',
-    badgeClass: 'bg-[#FF6B00]/14 text-[#C2410C] border border-[#FF6B00]/35',
-    sourceClass: 'text-[#C2410C]',
-    glowOrbClass: 'bg-[#FF6B00]/10',
-  },
-  {
-    topAccent: 'border-t-4 border-t-[#FFD166]',
-    cardBgClass:
-      'bg-gradient-to-br from-white via-[#FFFDF2] to-[#FFF4D2] border-[#FFD166]/50 hover:border-[#F59E0B] hover:shadow-[0_28px_54px_-16px_rgba(245,158,11,0.34)]',
-    iconBadgeClass:
-      'bg-[#FFD166] text-[#1B365D] shadow-[0_8px_18px_-4px_rgba(245,158,11,0.55)]',
-    badgeClass: 'bg-[#FFD166]/35 text-[#92400E] border border-[#FFD166]/75',
-    sourceClass: 'text-[#1B365D]',
-    glowOrbClass: 'bg-[#FFD166]/22',
-  },
+  UNIFIED_NEWS_CARD_STYLE,
+  UNIFIED_NEWS_CARD_STYLE,
+  UNIFIED_NEWS_CARD_STYLE,
 ] as const;
 
 function NewsCardThumbnail({
@@ -74,16 +57,7 @@ export function EducationNewsSection() {
   const isEn = language === 'en';
 
   return (
-    <section className="relative overflow-hidden bg-white bg-dot-pattern pt-14 pb-16 sm:pt-20 sm:pb-20">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#00A896]/10 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 left-0 w-72 h-72 rounded-full bg-[#FFD166]/14 blur-3xl"
-      />
-
+    <section className="relative overflow-hidden bg-[#FDFBF7] bg-dot-pattern pt-14 pb-16 sm:pt-20 sm:pb-20">
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
@@ -130,14 +104,8 @@ export function EducationNewsSection() {
             return (
               <ScrollReveal key={item.id} delay={idx * 90} className="h-full">
                 <article
-                  className={`group relative h-full rounded-3xl border ${style.cardBgClass} ${style.topAccent} overflow-hidden flex flex-col justify-between shadow-[0_14px_34px_-18px_rgba(27,54,93,0.16)] transition-all duration-300 ease-out hover:-translate-y-2`}
+                  className={`group relative h-full rounded-3xl border ${style.cardBgClass} ${style.topAccent} overflow-hidden flex flex-col justify-between shadow-[0_12px_32px_-16px_rgba(27,54,93,0.12)] transition-all duration-300 ease-out hover:-translate-y-1.5`}
                 >
-                  {/* Dekorasi Bentuk Geometris Halus di Sudut Kanan Bawah */}
-                  <div
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute -bottom-10 -right-10 w-32 h-32 rounded-full ${style.glowOrbClass} transition-transform duration-500 group-hover:scale-125`}
-                  />
-
                   <div className="relative z-10">
                     <div className="aspect-[16/10] w-full overflow-hidden bg-[#1B365D]/8 relative">
                       <NewsCardThumbnail

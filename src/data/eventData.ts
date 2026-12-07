@@ -238,7 +238,7 @@ export const AGENDA_DAYS: AgendaDay[] = [
     theme: 'Pembukaan & Talkshow "Pilih Jurusan Tanpa Galau"',
     items: [
       {
-        time: '08.30 - 09.00',
+        time: '08.30',
         title: 'Registrasi Peserta Dibuka',
         detail: 'Open gate untuk semua kategori tiket',
       },
@@ -264,18 +264,13 @@ export const AGENDA_DAYS: AgendaDay[] = [
       },
       {
         time: '13.00 - 15.00',
-        title: 'Tes Minat Bakat Gratis Sesi 1',
+        title: 'Tes Minat Bakat Sesi 1',
         detail: 'Tes Bakat Indonesia',
       },
       {
         time: '15.00 - 17.00',
         title: 'Konsultasi Beasiswa di Setiap Booth Dimulai',
         detail: 'Kemdiktisaintek & Universitas',
-      },
-      {
-        time: '17.00',
-        title: 'Penutupan Edunation Day 1',
-        detail: 'Selesai rangkaian hari pertama',
       },
     ],
   },
@@ -286,7 +281,7 @@ export const AGENDA_DAYS: AgendaDay[] = [
     theme: 'Talkshow Orang Tua "Memilih Kampus untuk Anak"',
     items: [
       {
-        time: '08.30 - 09.00',
+        time: '08.30',
         title: 'Registrasi Peserta Dibuka',
         detail: 'Open gate untuk semua kategori tiket',
       },
@@ -316,11 +311,6 @@ export const AGENDA_DAYS: AgendaDay[] = [
         title: 'Konsultasi Beasiswa di Setiap Booth Dimulai',
         detail: 'Kemdiktisaintek & Universitas',
       },
-      {
-        time: '17.00',
-        title: 'Penutupan Edunation Day 2',
-        detail: 'Selesai rangkaian hari kedua',
-      },
     ],
   },
   {
@@ -330,7 +320,7 @@ export const AGENDA_DAYS: AgendaDay[] = [
     theme: 'Talkshow "Dari Kampus ke Dunia Kerja"',
     items: [
       {
-        time: '08.30 - 09.00',
+        time: '08.30',
         title: 'Registrasi Peserta Dibuka',
         detail: 'Open gate untuk semua kategori tiket',
       },
@@ -361,8 +351,8 @@ export const AGENDA_DAYS: AgendaDay[] = [
       },
       {
         time: '17.00',
-        title: 'Penutupan Edunation Day 3',
-        detail: 'Penutupan resmi EDUNATION 2027',
+        title: 'Penutupan Resmi EDUNATION 2027',
+        detail: 'Selesai rangkaian acara 3 hari EDUNATION 2027',
       },
     ],
   },

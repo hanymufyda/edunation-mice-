@@ -8,7 +8,7 @@ export function HeroJakartaEducationSvg() {
       <div className="absolute -top-28 -left-28 w-80 h-80 sm:w-[460px] sm:h-[460px] rounded-full bg-[#00A896]/[0.18] blur-3xl animate-float-glow" />
       <div className="absolute top-12 -left-10 w-40 h-40 rounded-full border border-[#FFD166]/[0.18] animate-float-slow-reverse" />
       <div className="absolute -top-20 -right-24 w-72 h-72 sm:w-[420px] sm:h-[420px] rounded-full bg-[#FF6B00]/[0.12] blur-3xl animate-float-glow" />
-      <div className="absolute top-28 right-8 w-52 h-52 rounded-full border border-[#00A896]/[0.2] hidden sm:block animate-float-slow" />
+      <div className="absolute top-20 sm:top-28 -right-8 sm:right-8 w-32 h-32 sm:w-52 sm:h-52 rounded-full border border-[#00A896]/[0.2] opacity-55 sm:opacity-100 animate-float-slow" />
       <div className="absolute bottom-24 left-1/2 -translate-x-1/2 w-[520px] h-52 rounded-full bg-[#FFD166]/[0.07] blur-3xl" />
 
       {/* Twinkling Star Sparkles & Soft Light Particles */}
@@ -16,7 +16,7 @@ export function HeroJakartaEducationSvg() {
         viewBox="0 0 24 24"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="absolute top-14 left-[18%] w-4 h-4 animate-twinkle"
+        className="absolute top-14 left-[12%] sm:left-[18%] w-3.5 h-3.5 sm:w-4 sm:h-4 opacity-70 sm:opacity-100 animate-twinkle"
       >
         <path
           d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"
@@ -29,7 +29,7 @@ export function HeroJakartaEducationSvg() {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         style={{ animationDelay: '-1.4s' }}
-        className="absolute top-44 right-[22%] w-3.5 h-3.5 animate-twinkle hidden sm:block"
+        className="absolute top-28 sm:top-44 right-[8%] sm:right-[22%] w-3 h-3 sm:w-3.5 sm:h-3.5 opacity-60 sm:opacity-100 animate-twinkle"
       >
         <path
           d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"
@@ -42,7 +42,7 @@ export function HeroJakartaEducationSvg() {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         style={{ animationDelay: '-2.6s' }}
-        className="absolute top-64 left-[12%] w-4 h-4 animate-twinkle hidden md:block"
+        className="absolute top-52 sm:top-64 left-[5%] sm:left-[12%] w-3 h-3 sm:w-4 sm:h-4 opacity-60 sm:opacity-100 animate-twinkle"
       >
         <path
           d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"
@@ -55,7 +55,7 @@ export function HeroJakartaEducationSvg() {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         style={{ animationDelay: '-0.8s' }}
-        className="absolute top-80 right-[11%] w-3.5 h-3.5 animate-twinkle hidden md:block"
+        className="absolute top-68 sm:top-80 right-[6%] sm:right-[11%] w-3 h-3 sm:w-3.5 sm:h-3.5 opacity-60 sm:opacity-100 animate-twinkle"
       >
         <path
           d="M10 1.5L12 8L18.5 10L12 12L10 18.5L8 12L1.5 10L8 8L10 1.5Z"
@@ -73,7 +73,7 @@ export function HeroJakartaEducationSvg() {
       />
       <span
         style={{ animationDelay: '-2.9s' }}
-        className="absolute top-[22rem] left-[24%] w-2 h-2 rounded-full bg-[#00A896]/65 blur-[0.5px] animate-twinkle hidden sm:block"
+        className="absolute top-[22rem] left-[16%] sm:left-[24%] w-2 h-2 rounded-full bg-[#00A896]/65 blur-[0.5px] opacity-60 sm:opacity-100 animate-twinkle"
       />
       <span
         style={{ animationDelay: '-3.4s' }}

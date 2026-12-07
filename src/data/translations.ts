@@ -159,7 +159,7 @@ export const EN_DEFAULT_AGENDA_ITEMS: Record<
   },
   'day1-6': {
     dateLabel: 'Friday, February 26, 2027',
-    title: 'Free Interest & Aptitude Test Session 1',
+    title: 'Interest & Aptitude Test Session 1',
     location: 'Aptitude Test Zone · Counseling Room',
     description: 'Tes Bakat Indonesia',
   },
@@ -168,12 +168,6 @@ export const EN_DEFAULT_AGENDA_ITEMS: Record<
     title: 'Scholarship Consultation at Every Booth',
     location: 'University Booth Area · Swasana Lippo Kuningan',
     description: 'Kemdiktisaintek & Universities',
-  },
-  'day1-8': {
-    dateLabel: 'Friday, February 26, 2027',
-    title: 'Closing of EDUNATION Day 1',
-    location: 'Main Stage · Swasana Lippo Kuningan',
-    description: 'End of Day 1 program series',
   },
   'day2-1': {
     dateLabel: 'Saturday, February 27, 2027',
@@ -210,12 +204,6 @@ export const EN_DEFAULT_AGENDA_ITEMS: Record<
     title: 'Scholarship Consultation at Every Booth',
     location: 'University Booth Area · Swasana Lippo Kuningan',
     description: 'Kemdiktisaintek & Universities',
-  },
-  'day2-7': {
-    dateLabel: 'Saturday, February 27, 2027',
-    title: 'Closing of EDUNATION Day 2',
-    location: 'Main Stage · Swasana Lippo Kuningan',
-    description: 'End of Day 2 program series',
   },
   'day3-1': {
     dateLabel: 'Sunday, February 28, 2027',
@@ -255,9 +243,9 @@ export const EN_DEFAULT_AGENDA_ITEMS: Record<
   },
   'day3-7': {
     dateLabel: 'Sunday, February 28, 2027',
-    title: 'Closing Ceremony of EDUNATION 2027',
+    title: 'Official Closing of EDUNATION 2027',
     location: 'Main Stage · Swasana Lippo Kuningan',
-    description: 'Official closing of EDUNATION 2027',
+    description: 'End of the 3-day EDUNATION 2027 event series',
   },
 };
 

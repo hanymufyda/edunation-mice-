@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Clock, MapPin, Mic } from 'lucide-react';
+import { ArrowRight, Clock, MapPin, Mic } from 'lucide-react';
 import { useEventData } from '../context/EventDataContext';
 import { useLanguage } from '../context/LanguageContext';
 import { AGENDA_DAYS, PageId } from '../data/eventData';
@@ -22,32 +22,32 @@ const SPEAKER_CARD_ACCENTS = [
   {
     topBorder: 'border-t-4 border-t-[#00A896]',
     bottomBarClass: 'bg-[#00A896]',
-    photoBadgeClass: 'bg-[#00A896] text-white',
+    photoBadgeClass: 'bg-[#1B365D] text-white',
     dayBadgeId: 'DAY 1 · JUMAT',
     dayBadgeEn: 'DAY 1 · FRIDAY',
-    pillClass: 'bg-[#00A896]/14 text-[#0F766E]',
-    highlightBoxClass: 'bg-[#F0FDFA] border-[#00A896]/25',
+    pillClass: 'bg-[#00A896]/12 text-[#0F766E] border border-[#00A896]/30',
+    highlightBoxClass: 'bg-[#F8FAFC] border-[#E2E8F0]',
     highlightIconClass: 'bg-[#00A896] text-white',
   },
   {
-    topBorder: 'border-t-4 border-t-[#FF6B00]',
-    bottomBarClass: 'bg-[#FF6B00]',
-    photoBadgeClass: 'bg-[#FF6B00] text-white',
+    topBorder: 'border-t-4 border-t-[#00A896]',
+    bottomBarClass: 'bg-[#00A896]',
+    photoBadgeClass: 'bg-[#1B365D] text-white',
     dayBadgeId: 'DAY 2 · SABTU',
     dayBadgeEn: 'DAY 2 · SATURDAY',
-    pillClass: 'bg-[#FF6B00]/12 text-[#C2410C]',
-    highlightBoxClass: 'bg-[#FFF7ED] border-[#FF6B00]/25',
-    highlightIconClass: 'bg-[#FF6B00] text-white',
+    pillClass: 'bg-[#00A896]/12 text-[#0F766E] border border-[#00A896]/30',
+    highlightBoxClass: 'bg-[#F8FAFC] border-[#E2E8F0]',
+    highlightIconClass: 'bg-[#00A896] text-white',
   },
   {
-    topBorder: 'border-t-4 border-t-[#FFD166]',
-    bottomBarClass: 'bg-[#FFD166]',
-    photoBadgeClass: 'bg-[#FFD166] text-[#1B365D]',
+    topBorder: 'border-t-4 border-t-[#00A896]',
+    bottomBarClass: 'bg-[#00A896]',
+    photoBadgeClass: 'bg-[#1B365D] text-white',
     dayBadgeId: 'DAY 3 · MINGGU',
     dayBadgeEn: 'DAY 3 · SUNDAY',
-    pillClass: 'bg-[#FFD166]/35 text-[#1B365D]',
-    highlightBoxClass: 'bg-[#FEFCE8] border-[#FFD166]/55',
-    highlightIconClass: 'bg-[#FFD166] text-[#1B365D]',
+    pillClass: 'bg-[#00A896]/12 text-[#0F766E] border border-[#00A896]/30',
+    highlightBoxClass: 'bg-[#F8FAFC] border-[#E2E8F0]',
+    highlightIconClass: 'bg-[#00A896] text-white',
   },
 ];
 
@@ -61,11 +61,13 @@ const AGENDA_DAY_SHORT_DATES: Record<
 };
 
 type AgendaCategoryMeta = {
-  kind: 'talkshow' | 'aptitude' | 'expo' | 'logistics';
+  kind: 'talkshow' | 'featured' | 'standard';
   dotClass: string;
   dotRingClass: string;
   cardClass: string;
-  clockClass: string;
+  leftAccentClass: string;
+  timePillClass: string;
+  clockIconClass: string;
 };
 
 function getAgendaCategoryMeta(title: string): AgendaCategoryMeta {
@@ -77,51 +79,51 @@ function getAgendaCategoryMeta(title: string): AgendaCategoryMeta {
       dotClass: 'bg-[#FF6B00]',
       dotRingClass: 'ring-[#FF6B00]/25',
       cardClass:
-        'bg-[#FFF7ED]/70 border-[#FF6B00]/25 hover:bg-[#FFF7ED] hover:border-[#FF6B00]/45',
-      clockClass: 'text-[#C2410C]',
+        'bg-orange-50/70 border-[#FF6B00]/45 hover:bg-orange-50/90 hover:border-[#FF6B00] shadow-[0_10px_28px_-18px_rgba(255,107,0,0.22)] hover:shadow-[0_14px_32px_-16px_rgba(255,107,0,0.32)]',
+      leftAccentClass:
+        'bg-[#FF6B00] group-hover:bg-[#FF6B00] group-hover:w-1.5',
+      timePillClass:
+        'bg-white border border-[#FF6B00]/35 text-[#1B365D]',
+      clockIconClass: 'text-[#FF6B00]',
     };
   }
 
   if (
+    lower.includes('pembukaan') ||
+    lower.includes('penutupan') ||
     lower.includes('minat') ||
     lower.includes('bakat') ||
-    lower.includes('aptitude')
-  ) {
-    return {
-      kind: 'aptitude',
-      dotClass: 'bg-[#00A896]',
-      dotRingClass: 'ring-[#00A896]/25',
-      cardClass:
-        'bg-[#F0FDFA]/70 border-[#00A896]/20 hover:bg-[#F0FDFA] hover:border-[#00A896]/45',
-      clockClass: 'text-[#0F766E]',
-    };
-  }
-
-  if (
-    lower.includes('pameran') ||
     lower.includes('beasiswa') ||
-    lower.includes('konsultasi') ||
-    lower.includes('pembukaan') ||
-    lower.includes('exhibition') ||
+    lower.includes('aptitude') ||
+    lower.includes('opening') ||
+    lower.includes('closing') ||
     lower.includes('scholarship')
   ) {
     return {
-      kind: 'expo',
-      dotClass: 'bg-blue-600',
-      dotRingClass: 'ring-blue-600/20',
+      kind: 'featured',
+      dotClass: 'bg-[#00A896]',
+      dotRingClass: 'ring-[#00A896]/20',
       cardClass:
-        'bg-[#FDFBF7] border-[#1B365D]/12 hover:bg-blue-50/45 hover:border-blue-300',
-      clockClass: 'text-blue-700',
+        'bg-white border-[#1B365D]/12 hover:bg-[#F8FEFC] hover:border-[#00A896]/55 hover:shadow-[0_14px_32px_-16px_rgba(0,168,150,0.28)]',
+      leftAccentClass:
+        'bg-[#1B365D]/20 group-hover:bg-[#00A896] group-hover:w-1.5',
+      timePillClass:
+        'bg-[#F0FDFA] border border-[#00A896]/25 text-[#1B365D]',
+      clockIconClass: 'text-[#00A896]',
     };
   }
 
   return {
-    kind: 'logistics',
-    dotClass: 'bg-slate-400',
-    dotRingClass: 'ring-slate-400/20',
+    kind: 'standard',
+    dotClass: 'bg-[#1B365D]',
+    dotRingClass: 'ring-[#1B365D]/15',
     cardClass:
-      'bg-[#FDFBF7] border-[#1B365D]/10 hover:bg-slate-50/90 hover:border-slate-300',
-    clockClass: 'text-[#334155]',
+      'bg-white border-[#1B365D]/12 hover:bg-[#F8FEFC] hover:border-[#00A896]/55 hover:shadow-[0_14px_32px_-16px_rgba(0,168,150,0.28)]',
+    leftAccentClass:
+      'bg-[#1B365D]/15 group-hover:bg-[#00A896] group-hover:w-1.5',
+    timePillClass:
+      'bg-[#F0F6FA] border border-[#1B365D]/15 text-[#1B365D]',
+    clockIconClass: 'text-[#00A896]',
   };
 }
 
@@ -178,18 +180,7 @@ export function SpeakersAgendaPage({ onNavigate }: SpeakersAgendaPageProps) {
       {/* Header Banner */}
       <SubPageHeader
         eyebrow={isEn ? 'EduTalks · 3 Days' : 'EduTalks · 3 Hari'}
-        title={
-          isEn ? (
-            <>
-              Speakers &amp; <span className="text-[#FFD166]">Agenda</span>
-            </>
-          ) : (
-            <>
-              Pengisi Acara &amp;{' '}
-              <span className="text-[#FFD166]">Agenda</span>
-            </>
-          )
-        }
+        title={isEn ? 'Speakers & Rundown' : 'Pengisi Acara & Rundown'}
         description={
           isEn
             ? 'Enjoy educational sessions with education experts, discover your potential through free interest and aptitude tests, and get insights on scholarship opportunities at EDUNATION 2027.'
@@ -211,15 +202,7 @@ export function SpeakersAgendaPage({ onNavigate }: SpeakersAgendaPageProps) {
               {isEn ? 'Section 01' : 'Bagian 01'}
             </p>
             <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#1B365D] mt-1">
-              {isEn ? (
-                <>
-                  Keynote <span className="text-[#FF6B00]">Speaker Profiles</span>
-                </>
-              ) : (
-                <>
-                  Profil <span className="text-[#FF6B00]">Pembicara Utama</span>
-                </>
-              )}
+              {isEn ? 'Keynote Speaker Profiles' : 'Profil Pembicara Utama'}
             </h2>
           </ScrollReveal>
 
@@ -242,7 +225,7 @@ export function SpeakersAgendaPage({ onNavigate }: SpeakersAgendaPageProps) {
               return (
                 <ScrollReveal key={speaker.id} delay={idx * 100} className="h-full">
                   <article
-                    className={`h-full group rounded-3xl bg-[#FDFBF7] border border-[#1B365D]/10 ${accent.topBorder} overflow-hidden flex flex-col shadow-[0_14px_34px_-18px_rgba(27,54,93,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-18px_rgba(27,54,93,0.24)]`}
+                    className={`h-full group rounded-3xl bg-white border border-[#E2E8F0] ${accent.topBorder} overflow-hidden flex flex-col shadow-[0_12px_32px_-16px_rgba(27,54,93,0.12)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#00A896] hover:shadow-[0_24px_48px_-18px_rgba(0,168,150,0.22)]`}
                   >
                     <div className="relative w-full overflow-hidden bg-[#F0FDFA]">
                       {/* Prominent Day Badge in Photo Corner */}
@@ -284,7 +267,7 @@ export function SpeakersAgendaPage({ onNavigate }: SpeakersAgendaPageProps) {
                           {speaker.name}
                         </h3>
                         {displayRole && (
-                          <p className="text-xs font-semibold text-[#00A896] mt-0.5">
+                          <p className="text-xs font-semibold text-[#FF6B00] mt-0.5">
                             {displayRole}
                           </p>
                         )}
@@ -333,16 +316,7 @@ export function SpeakersAgendaPage({ onNavigate }: SpeakersAgendaPageProps) {
                 {isEn ? 'Section 02' : 'Bagian 02'}
               </p>
               <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#1B365D] mt-1">
-                {isEn ? (
-                  <>
-                    Complete <span className="text-[#FF6B00]">Event Schedule</span>
-                  </>
-                ) : (
-                  <>
-                    Jadwal Lengkap{' '}
-                    <span className="text-[#FF6B00]">Agenda Acara</span>
-                  </>
-                )}
+                {isEn ? 'Event Rundown' : 'Rundown Acara'}
               </h2>
             </div>
 
@@ -418,9 +392,16 @@ export function SpeakersAgendaPage({ onNavigate }: SpeakersAgendaPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('pendaftaran')}
-                  className="self-start sm:self-center px-4 py-2 rounded-xl bg-[#FFD166] hover:bg-[#ffc642] text-[#1B365D] font-bold text-xs whitespace-nowrap cursor-pointer transition-colors"
+                  className="group relative overflow-hidden self-start sm:self-center inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#FF6B00] to-[#FF8533] hover:from-[#ff7514] hover:to-[#ff944d] text-white font-bold text-xs whitespace-nowrap cursor-pointer shadow-[0_10px_24px_-6px_rgba(255,107,0,0.65)] hover:shadow-[0_14px_28px_-6px_rgba(255,107,0,0.82)] hover:scale-105 active:scale-95 transition-all duration-300 ease-out"
                 >
-                  {isEn ? 'Register to Attend' : 'Daftar Hadir Hari Ini'}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/45 to-transparent cta-shimmer"
+                  />
+                  <span className="relative z-10">
+                    {isEn ? 'Register to Attend' : 'Daftar Hadir Hari Ini'}
+                  </span>
+                  <ArrowRight className="relative z-10 w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                 </button>
               </div>
 
@@ -436,7 +417,7 @@ export function SpeakersAgendaPage({ onNavigate }: SpeakersAgendaPageProps) {
                     {/* Vertical Timeline Connector Line */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute left-[11px] sm:left-[15px] top-4 bottom-4 w-0.5 bg-gradient-to-b from-[#00A896]/45 via-[#FF6B00]/35 to-[#1B365D]/20"
+                      className="pointer-events-none absolute left-[11px] sm:left-[15px] top-4 bottom-4 w-0.5 bg-gradient-to-b from-[#00A896]/55 via-[#00A896]/30 to-[#1B365D]/20"
                     />
 
                     {dayAgendaItems.map((slot) => {
@@ -469,16 +450,33 @@ export function SpeakersAgendaPage({ onNavigate }: SpeakersAgendaPageProps) {
                           />
 
                           <div
-                            className={`rounded-2xl border p-4 sm:p-5 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-16px_rgba(27,54,93,0.18)] ${catMeta.cardClass}`}
+                            className={`group relative overflow-hidden rounded-2xl border p-4 sm:p-5 pl-5 sm:pl-6 transition-all duration-300 ease-out hover:translate-x-1 ${catMeta.cardClass}`}
                           >
-                            <div
-                              className={`inline-flex items-center gap-1.5 font-bold text-xs sm:text-sm tabular-nums ${catMeta.clockClass}`}
-                            >
-                              <Clock className="w-3.5 h-3.5 shrink-0" />
-                              <span>{slot.time} WIB</span>
+                            {/* Left Vertical Hover Accent Bar */}
+                            <span
+                              aria-hidden="true"
+                              className={`pointer-events-none absolute inset-y-0 left-0 w-1 transition-all duration-300 ease-out ${catMeta.leftAccentClass}`}
+                            />
+
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <div
+                                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-bold text-xs sm:text-sm tabular-nums shadow-2xs ${catMeta.timePillClass}`}
+                              >
+                                <Clock
+                                  className={`w-3.5 h-3.5 shrink-0 ${catMeta.clockIconClass}`}
+                                />
+                                <span>{slot.time} WIB</span>
+                              </div>
+
+                              {isTalkshow && (
+                                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#FF6B00] text-white text-[10px] sm:text-[11px] font-bold tracking-wide shadow-xs">
+                                  <Mic className="w-3 h-3 text-white shrink-0" />
+                                  {isEn ? 'Main Talkshow' : 'Talkshow Utama'}
+                                </span>
+                              )}
                             </div>
 
-                            <h4 className="font-display font-bold text-base sm:text-lg text-[#1B365D] mt-2 leading-snug">
+                            <h4 className="font-display font-bold text-base sm:text-lg text-[#1B365D] mt-2.5 leading-snug">
                               {renderTextWithItalicQuotes(displayTitle)}
                             </h4>
 
@@ -489,7 +487,7 @@ export function SpeakersAgendaPage({ onNavigate }: SpeakersAgendaPageProps) {
                                     <img
                                       src={matchedSpeaker.image}
                                       alt={matchedSpeaker.name}
-                                      className="w-8 h-8 rounded-full object-cover object-top border-2 border-[#FF6B00]/45 shrink-0 shadow-xs"
+                                      className="w-9 h-9 rounded-full object-cover object-top border-2 border-[#FF6B00]/65 ring-2 ring-[#FF6B00]/20 shrink-0 shadow-xs"
                                     />
                                   )}
                                   <div className="flex flex-wrap items-center gap-x-1.5 text-xs sm:text-sm">

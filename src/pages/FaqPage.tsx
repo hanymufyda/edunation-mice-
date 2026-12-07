@@ -57,16 +57,8 @@ const FAQ_CATEGORIES: {
 
 const FAQ_CARD_ACCENTS = [
   {
-    badgeClass: 'bg-[#00A896] text-white',
-    hoverBorderClass: 'hover:border-[#00A896]/45',
-  },
-  {
-    badgeClass: 'bg-[#FF6B00] text-white',
-    hoverBorderClass: 'hover:border-[#FF6B00]/45',
-  },
-  {
     badgeClass: 'bg-[#1B365D] text-white',
-    hoverBorderClass: 'hover:border-[#1B365D]/35',
+    hoverBorderClass: 'hover:border-[#00A896]/55',
   },
 ];
 
@@ -134,17 +126,9 @@ export function FaqPage({ onNavigate }: FaqPageProps) {
             : 'Pusat Informasi Pengunjung · FAQ'
         }
         title={
-          isEn ? (
-            <>
-              Frequently Asked{' '}
-              <span className="text-[#FFD166]">Questions</span>
-            </>
-          ) : (
-            <>
-              Pertanyaan yang{' '}
-              <span className="text-[#FFD166]">Sering Diajukan</span>
-            </>
-          )
+          isEn
+            ? 'Frequently Asked Questions'
+            : 'Pertanyaan yang Sering Diajukan'
         }
         description={
           isEn

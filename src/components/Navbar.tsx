@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { ArrowRight, Menu, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { PageId } from '../data/eventData';
 import { TransparentLogo } from './TransparentLogo';
@@ -11,7 +11,7 @@ interface NavbarProps {
 
 const NAV_LINKS: { id: PageId; labelId: string; labelEn: string }[] = [
   { id: 'beranda', labelId: 'Beranda', labelEn: 'Home' },
-  { id: 'agenda', labelId: 'Pengisi Acara', labelEn: 'Speakers & Agenda' },
+  { id: 'agenda', labelId: 'Pengisi Acara & Rundown', labelEn: 'Speakers & Rundown' },
   { id: 'universitas', labelId: 'Daftar Institusi', labelEn: 'Institutions' },
   { id: 'faq', labelId: 'FAQ', labelEn: 'FAQ' },
   { id: 'kontak', labelId: 'Kontak', labelEn: 'Contact' },
@@ -21,13 +21,13 @@ const MOBILE_NAV_LINKS: { id: PageId; labelId: string; labelEn: string }[] = [
   { id: 'beranda', labelId: 'Beranda & About', labelEn: 'Home & About' },
   {
     id: 'agenda',
-    labelId: 'Pengisi Acara & Agenda',
-    labelEn: 'Speakers & Agenda',
+    labelId: 'Pengisi Acara & Rundown',
+    labelEn: 'Speakers & Rundown',
   },
   { id: 'universitas', labelId: 'Daftar Institusi', labelEn: 'Institution List' },
   { id: 'pendaftaran', labelId: 'Pendaftaran', labelEn: 'Registration' },
   { id: 'faq', labelId: 'FAQ', labelEn: 'FAQ' },
-  { id: 'kontak', labelId: 'Contact Us', labelEn: 'Contact Us' },
+  { id: 'kontak', labelId: 'Hubungi Kami', labelEn: 'Contact Us' },
 ];
 
 export function Navbar({ currentPage, onNavigate }: NavbarProps) {
@@ -66,7 +66,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
         {/* Zone 2: Concise single-line navigation links */}
         <nav
           aria-label={language === 'id' ? 'Navigasi Utama' : 'Main Navigation'}
-          className="hidden lg:flex items-center gap-5 xl:gap-7"
+          className="hidden lg:flex items-center gap-4 xl:gap-7"
         >
           {NAV_LINKS.map((item) => {
             const active = currentPage === item.id;
@@ -137,13 +137,20 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
           <button
             type="button"
             onClick={() => handleSelect('pendaftaran')}
-            className={`px-2.5 sm:px-5 py-2 sm:py-2.5 rounded-xl font-bold text-[11px] sm:text-sm whitespace-nowrap shrink-0 cursor-pointer transition-all duration-150 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B365D] ${
+            className={`group relative overflow-hidden inline-flex items-center justify-center gap-1.5 px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-[#FF6B00] to-[#FF8533] hover:from-[#ff7514] hover:to-[#ff944d] text-white font-bold text-[11px] sm:text-sm whitespace-nowrap shrink-0 cursor-pointer shadow-[0_8px_20px_-6px_rgba(255,107,0,0.65)] hover:shadow-[0_12px_26px_-6px_rgba(255,107,0,0.8)] hover:scale-105 active:scale-95 transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6B00] ${
               currentPage === 'pendaftaran'
-                ? 'bg-[#1B365D] text-[#FFD166]'
-                : 'bg-[#FFD166] text-[#1B365D] hover:bg-[#ffc642] border border-[#FF6B00]/20'
+                ? 'ring-2 ring-[#1B365D]/35 ring-offset-2 ring-offset-[#FDFBF7]'
+                : ''
             }`}
           >
-            {language === 'id' ? 'Daftar Gratis' : 'Register Free'}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/45 to-transparent cta-shimmer"
+            />
+            <span className="relative z-10">
+              {language === 'id' ? 'Daftar Gratis' : 'Register Free'}
+            </span>
+            <ArrowRight className="relative z-10 w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </button>
 
           <button

@@ -416,17 +416,7 @@ export function UniversitiesPage({
             ? '30 Educational Institutions · 15 PTN · 11 PTS · 4 Civil Service'
             : '30 Institusi Pendidikan · 15 PTN · 11 PTS · 4 Kedinasan'
         }
-        title={
-          isEn ? (
-            <>
-              List of <span className="text-[#FFD166]">Institutions</span>
-            </>
-          ) : (
-            <>
-              Daftar <span className="text-[#FFD166]">Institusi</span>
-            </>
-          )
-        }
+        title={isEn ? 'List of Institutions' : 'Daftar Institusi'}
         description={
           isEn
             ? 'Explore the 30 educational institutions attending EDUNATION 2027 and find each of their booth locations.'
@@ -700,9 +690,16 @@ export function UniversitiesPage({
             <button
               type="button"
               onClick={() => onNavigate('pendaftaran')}
-              className="relative z-10 px-6 py-3.5 rounded-2xl bg-[#FFD166] hover:bg-[#ffc642] text-[#1B365D] font-bold text-sm sm:text-base whitespace-nowrap shrink-0 cursor-pointer transition-colors shadow-sm"
+              className="group relative z-10 overflow-hidden inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-[#FF6B00] to-[#FF8533] hover:from-[#ff7514] hover:to-[#ff944d] text-white font-bold text-sm sm:text-base whitespace-nowrap shrink-0 cursor-pointer shadow-[0_14px_30px_-6px_rgba(255,107,0,0.65)] hover:shadow-[0_18px_36px_-6px_rgba(255,107,0,0.82)] hover:scale-105 active:scale-95 transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD166]"
             >
-              {isEn ? 'Register Free Now' : 'Daftar Gratis Sekarang'}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/45 to-transparent cta-shimmer"
+              />
+              <span className="relative z-10">
+                {isEn ? 'Register Free Now' : 'Daftar Gratis Sekarang'}
+              </span>
+              <ArrowRight className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </button>
           </div>
         </div>
@@ -798,15 +795,19 @@ export function UniversitiesPage({
                       setSelectedUni(null);
                       onNavigate('pendaftaran');
                     }}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#FF6B00] hover:bg-[#e56000] text-white font-bold text-sm shadow-sm cursor-pointer transition-all hover:-translate-y-0.5"
+                    className="group relative overflow-hidden inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#FF6B00] to-[#FF8533] hover:from-[#ff7514] hover:to-[#ff944d] text-white font-bold text-sm shadow-[0_12px_28px_-6px_rgba(255,107,0,0.58)] hover:shadow-[0_16px_34px_-6px_rgba(255,107,0,0.75)] hover:scale-105 active:scale-95 cursor-pointer transition-all duration-300 ease-out whitespace-nowrap"
                   >
-                    <Ticket className="w-4 h-4 shrink-0" />
-                    <span>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/45 to-transparent cta-shimmer"
+                    />
+                    <Ticket className="relative z-10 w-4 h-4 shrink-0" />
+                    <span className="relative z-10">
                       {isEn
                         ? 'Register & Visit Booth'
                         : 'Daftar & Kunjungi Booth'}
                     </span>
-                    <ArrowRight className="w-4 h-4 shrink-0" />
+                    <ArrowRight className="relative z-10 w-4 h-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
                   </button>
                 </div>
               </div>
