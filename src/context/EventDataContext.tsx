@@ -6,6 +6,10 @@ import {
   useState,
 } from 'react';
 import {
+  DEFAULT_CURATED_NEWS,
+  EducationNewsItem,
+} from '../data/educationNews';
+import {
   DEFAULT_AGENDA_ITEMS,
   DEFAULT_REGISTRATIONS,
   ManagedAgendaItem,
@@ -18,6 +22,7 @@ const STORAGE_KEYS = {
   registrations: 'edunation_2027_registrations_v1',
   speakers: 'edunation_2027_speakers_v1',
   agenda: 'edunation_2027_agenda_v1',
+  curatedNews: 'edunation_2027_curated_news_v1',
 };
 
 function loadFromStorage<T>(key: string, fallback: T): T {
@@ -35,6 +40,7 @@ interface EventDataContextValue {
   registrations: RegistrationRecord[];
   speakers: Speaker[];
   agendaItems: ManagedAgendaItem[];
+  curatedNews: EducationNewsItem[];
   addRegistration: (record: RegistrationRecord) => void;
   deleteRegistration: (id: string) => void;
   clearRegistrations: () => void;
@@ -44,6 +50,8 @@ interface EventDataContextValue {
   addAgendaItem: (item: Omit<ManagedAgendaItem, 'id'>) => void;
   updateAgendaItem: (id: string, updates: Partial<ManagedAgendaItem>) => void;
   deleteAgendaItem: (id: string) => void;
+  updateCuratedNewsItem: (id: string, updates: Partial<EducationNewsItem>) => void;
+  resetCuratedNews: () => void;
   resetAllToDefault: () => void;
 }
 
@@ -96,6 +104,29 @@ function loadRegistrationsClean(): RegistrationRecord[] {
   return stored.map(({ selectedEvent: _removed, ...rest }) => rest);
 }
 
+function loadCuratedNews(): EducationNewsItem[] {
+  const stored = loadFromStorage<EducationNewsItem[]>(
+    STORAGE_KEYS.curatedNews,
+    DEFAULT_CURATED_NEWS
+  );
+  if (stored.length === 0) return DEFAULT_CURATED_NEWS;
+  return stored.slice(0, 3).map((item, idx) => {
+    const def = DEFAULT_CURATED_NEWS[idx] || DEFAULT_CURATED_NEWS[0];
+    if (
+      item.id === 'curated-1' &&
+      item.link.includes('fip.unesa.ac.id')
+    ) {
+      return def;
+    }
+    return {
+      ...def,
+      ...item,
+      fallbackImage: def.fallbackImage,
+      thumbnail: item.thumbnail || def.thumbnail,
+    };
+  });
+}
+
 export function EventDataProvider({ children }: { children: ReactNode }) {
   const [registrations, setRegistrations] = useState<RegistrationRecord[]>(() =>
     loadRegistrationsClean()
@@ -105,6 +136,9 @@ export function EventDataProvider({ children }: { children: ReactNode }) {
   );
   const [agendaItems, setAgendaItems] = useState<ManagedAgendaItem[]>(() =>
     loadAgendaWithoutBallroom()
+  );
+  const [curatedNews, setCuratedNews] = useState<EducationNewsItem[]>(() =>
+    loadCuratedNews()
   );
 
   useEffect(() => {
@@ -133,6 +167,14 @@ export function EventDataProvider({ children }: { children: ReactNode }) {
       // Ignore storage quota errors
     }
   }, [agendaItems]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.curatedNews, JSON.stringify(curatedNews));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [curatedNews]);
 
   const addRegistration = (record: RegistrationRecord) => {
     setRegistrations((prev) => [record, ...prev]);
@@ -185,10 +227,24 @@ export function EventDataProvider({ children }: { children: ReactNode }) {
     setAgendaItems((prev) => prev.filter((item) => item.id !== id));
   };
 
+  const updateCuratedNewsItem = (
+    id: string,
+    updates: Partial<EducationNewsItem>
+  ) => {
+    setCuratedNews((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, ...updates } : item))
+    );
+  };
+
+  const resetCuratedNews = () => {
+    setCuratedNews(DEFAULT_CURATED_NEWS);
+  };
+
   const resetAllToDefault = () => {
     setRegistrations(DEFAULT_REGISTRATIONS);
     setSpeakers(SPEAKERS);
     setAgendaItems(DEFAULT_AGENDA_ITEMS);
+    setCuratedNews(DEFAULT_CURATED_NEWS);
   };
 
   return (
@@ -197,6 +253,7 @@ export function EventDataProvider({ children }: { children: ReactNode }) {
         registrations,
         speakers,
         agendaItems,
+        curatedNews,
         addRegistration,
         deleteRegistration,
         clearRegistrations,
@@ -206,6 +263,8 @@ export function EventDataProvider({ children }: { children: ReactNode }) {
         addAgendaItem,
         updateAgendaItem,
         deleteAgendaItem,
+        updateCuratedNewsItem,
+        resetCuratedNews,
         resetAllToDefault,
       }}
     >

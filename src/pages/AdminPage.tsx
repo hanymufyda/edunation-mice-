@@ -9,6 +9,7 @@ import {
   LogOut,
   MapPin,
   Mic,
+  Newspaper,
   Plus,
   RotateCcw,
   Search,
@@ -18,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { useEventData } from '../context/EventDataContext';
+import { EducationNewsItem, isValidHttpUrl } from '../data/educationNews';
 import { ManagedAgendaItem, PageId, Speaker } from '../data/eventData';
 import { SafeImage } from '../components/SafeImage';
 import { WaveDivider } from '../components/WaveDivider';
@@ -27,7 +29,7 @@ interface AdminPageProps {
   onExitAuthorMode: () => void;
 }
 
-type AdminTab = 'pendaftar' | 'agenda' | 'pembicara';
+type AdminTab = 'pendaftar' | 'agenda' | 'pembicara' | 'berita';
 
 const DAY_PRESETS: Record<'day1' | 'day2' | 'day3', string> = {
   day1: 'Jumat, 26 Februari 2027',
@@ -102,6 +104,7 @@ export function AdminPage({ onNavigate, onExitAuthorMode }: AdminPageProps) {
     registrations,
     speakers,
     agendaItems,
+    curatedNews,
     deleteRegistration,
     addSpeaker,
     updateSpeaker,
@@ -109,12 +112,29 @@ export function AdminPage({ onNavigate, onExitAuthorMode }: AdminPageProps) {
     addAgendaItem,
     updateAgendaItem,
     deleteAgendaItem,
+    updateCuratedNewsItem,
+    resetCuratedNews,
     resetAllToDefault,
   } = useEventData();
 
   const [activeTab, setActiveTab] = useState<AdminTab>('pendaftar');
   const [confirmReset, setConfirmReset] = useState(false);
   const [feedbackMsg, setFeedbackMsg] = useState('');
+
+  // --- Curated News Edit State ---
+  const [editingNewsId, setEditingNewsId] = useState<string | null>(null);
+  const [newsSource, setNewsSource] = useState('');
+  const [newsCategory, setNewsCategory] = useState('');
+  const [newsCategoryEn, setNewsCategoryEn] = useState('');
+  const [newsTitle, setNewsTitle] = useState('');
+  const [newsTitleEn, setNewsTitleEn] = useState('');
+  const [newsSummary, setNewsSummary] = useState('');
+  const [newsSummaryEn, setNewsSummaryEn] = useState('');
+  const [newsLink, setNewsLink] = useState('');
+  const [newsThumbnail, setNewsThumbnail] = useState('');
+  const [newsUploading, setNewsUploading] = useState(false);
+  const [newsError, setNewsError] = useState('');
+  const newsFileInputRef = useRef<HTMLInputElement>(null);
 
   // --- Pendaftar search & CSV export ---
   const [regSearch, setRegSearch] = useState('');
@@ -375,6 +395,114 @@ export function AdminPage({ onNavigate, onExitAuthorMode }: AdminPageProps) {
     resetSpeakerForm();
   };
 
+  // --- Curated News CRUD handlers ---
+  const resetNewsForm = () => {
+    setEditingNewsId(null);
+    setNewsSource('');
+    setNewsCategory('');
+    setNewsCategoryEn('');
+    setNewsTitle('');
+    setNewsTitleEn('');
+    setNewsSummary('');
+    setNewsSummaryEn('');
+    setNewsLink('');
+    setNewsThumbnail('');
+    setNewsError('');
+    if (newsFileInputRef.current) {
+      newsFileInputRef.current.value = '';
+    }
+  };
+
+  const handleStartEditNews = (item: EducationNewsItem) => {
+    setEditingNewsId(item.id);
+    setNewsSource(item.sourceName);
+    setNewsCategory(item.category);
+    setNewsCategoryEn(item.categoryEn);
+    setNewsTitle(item.title);
+    setNewsTitleEn(item.titleEn);
+    setNewsSummary(item.summary);
+    setNewsSummaryEn(item.summaryEn);
+    setNewsLink(item.link);
+    setNewsThumbnail(item.thumbnail);
+    setNewsError('');
+    if (newsFileInputRef.current) {
+      newsFileInputRef.current.value = '';
+    }
+    window.scrollTo({ top: 260, behavior: 'smooth' });
+  };
+
+  const handleNewsPhotoUpload = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      setNewsError('File harus berupa gambar (JPG, PNG, atau WebP).');
+      return;
+    }
+
+    setNewsUploading(true);
+    setNewsError('');
+    try {
+      const dataUrl = await compressImageToDataUrl(file);
+      setNewsThumbnail(dataUrl);
+    } catch (err) {
+      setNewsError(
+        err instanceof Error ? err.message : 'Gagal memproses gambar yang diunggah.'
+      );
+    } finally {
+      setNewsUploading(false);
+    }
+  };
+
+  const handleNewsSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!editingNewsId) return;
+
+    if (
+      !newsSource.trim() ||
+      !newsCategory.trim() ||
+      !newsTitle.trim() ||
+      !newsSummary.trim() ||
+      !newsLink.trim()
+    ) {
+      setNewsError(
+        'Mohon lengkapi Sumber Media, Kategori, Judul, Ringkasan, dan URL Tujuan.'
+      );
+      return;
+    }
+
+    if (!isValidHttpUrl(newsLink)) {
+      setNewsError(
+        'URL tujuan harus diawali dengan https:// atau http:// yang valid.'
+      );
+      return;
+    }
+
+    if (newsThumbnail && !isSafeImageSrc(newsThumbnail)) {
+      setNewsError(
+        'URL thumbnail tidak valid. Gunakan tautan https://, path lokal /..., atau unggah file gambar.'
+      );
+      return;
+    }
+
+    updateCuratedNewsItem(editingNewsId, {
+      sourceName: newsSource.trim(),
+      category: newsCategory.trim(),
+      categoryEn: newsCategoryEn.trim() || newsCategory.trim(),
+      title: newsTitle.trim(),
+      titleEn: newsTitleEn.trim() || newsTitle.trim(),
+      summary: newsSummary.trim(),
+      summaryEn: newsSummaryEn.trim() || newsSummary.trim(),
+      link: newsLink.trim(),
+      thumbnail: newsThumbnail.trim(),
+    });
+
+    setFeedbackMsg(
+      `Artikel "${newsTitle.trim()}" berhasil diperbarui dan langsung tampil di Beranda.`
+    );
+    resetNewsForm();
+  };
+
   return (
     <div>
       {/* Header */}
@@ -417,6 +545,7 @@ export function AdminPage({ onNavigate, onExitAuthorMode }: AdminPageProps) {
                   type="button"
                   onClick={() => {
                     resetAllToDefault();
+                    resetNewsForm();
                     setConfirmReset(false);
                     setFeedbackMsg(
                       'Seluruh data berhasil dikembalikan ke data awal.'
@@ -535,6 +664,10 @@ export function AdminPage({ onNavigate, onExitAuthorMode }: AdminPageProps) {
               {
                 id: 'pembicara' as AdminTab,
                 label: `Kelola Pengisi Acara (${speakers.length})`,
+              },
+              {
+                id: 'berita' as AdminTab,
+                label: `Artikel Edukasi (${curatedNews.length})`,
               },
             ].map((tab) => {
               const active = activeTab === tab.id;
@@ -1217,6 +1350,342 @@ export function AdminPage({ onNavigate, onExitAuthorMode }: AdminPageProps) {
                     </div>
                   </article>
                 ))}
+              </div>
+            </div>
+          )}
+
+          {/* TAB 4: KELOLA ARTIKEL BERITA PENDIDIKAN TERKINI */}
+          {activeTab === 'berita' && (
+            <div className="space-y-8">
+              {editingNewsId && (
+                <form
+                  onSubmit={handleNewsSubmit}
+                  className="rounded-3xl bg-white border border-[#193653]/12 p-6 sm:p-8 space-y-6 shadow-[0_12px_32px_-20px_rgba(25,54,83,0.16)]"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#193653]/10">
+                    <div>
+                      <h2 className="font-display font-bold text-xl text-[#193653]">
+                        Edit Artikel Kurasi Beranda
+                      </h2>
+                      <p className="text-xs sm:text-sm text-[#315B75] mt-0.5">
+                        Perubahan langsung diperbarui pada kartu di bagian
+                        &ldquo;Berita Pendidikan Terkini&rdquo;.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={resetNewsForm}
+                      className="self-start px-3.5 py-2 rounded-xl border border-[#193653]/20 text-xs font-semibold text-[#193653] cursor-pointer hover:bg-[#EAE5D7]"
+                    >
+                      Batal Edit
+                    </button>
+                  </div>
+
+                  {newsError && (
+                    <p className="text-xs font-semibold text-red-600">
+                      {newsError}
+                    </p>
+                  )}
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="news-source"
+                        className="block text-sm font-semibold text-[#193653]"
+                      >
+                        Sumber Media *
+                      </label>
+                      <input
+                        id="news-source"
+                        type="text"
+                        value={newsSource}
+                        onChange={(e) => setNewsSource(e.target.value)}
+                        placeholder="Contoh: Kemdiktisaintek"
+                        className="w-full px-4 py-3 rounded-xl bg-[#F5F2E8]/60 border border-[#193653]/18 text-sm text-[#193653] focus:outline-none focus:border-[#6AA99A]"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="news-category"
+                        className="block text-sm font-semibold text-[#193653]"
+                      >
+                        Kategori Badge (ID) *
+                      </label>
+                      <input
+                        id="news-category"
+                        type="text"
+                        value={newsCategory}
+                        onChange={(e) => setNewsCategory(e.target.value)}
+                        placeholder="Contoh: Info Beasiswa"
+                        className="w-full px-4 py-3 rounded-xl bg-[#F5F2E8]/60 border border-[#193653]/18 text-sm text-[#193653] focus:outline-none focus:border-[#6AA99A]"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="news-category-en"
+                        className="block text-sm font-semibold text-[#193653]"
+                      >
+                        Kategori Badge (EN)
+                      </label>
+                      <input
+                        id="news-category-en"
+                        type="text"
+                        value={newsCategoryEn}
+                        onChange={(e) => setNewsCategoryEn(e.target.value)}
+                        placeholder="Example: Scholarship Info"
+                        className="w-full px-4 py-3 rounded-xl bg-[#F5F2E8]/60 border border-[#193653]/18 text-sm text-[#193653] focus:outline-none focus:border-[#6AA99A]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="news-title"
+                        className="block text-sm font-semibold text-[#193653]"
+                      >
+                        Judul Artikel (ID) *
+                      </label>
+                      <input
+                        id="news-title"
+                        type="text"
+                        value={newsTitle}
+                        onChange={(e) => setNewsTitle(e.target.value)}
+                        className="w-full px-4 py-3 rounded-xl bg-[#F5F2E8]/60 border border-[#193653]/18 text-sm text-[#193653] focus:outline-none focus:border-[#6AA99A]"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="news-title-en"
+                        className="block text-sm font-semibold text-[#193653]"
+                      >
+                        Judul Artikel (EN)
+                      </label>
+                      <input
+                        id="news-title-en"
+                        type="text"
+                        value={newsTitleEn}
+                        onChange={(e) => setNewsTitleEn(e.target.value)}
+                        className="w-full px-4 py-3 rounded-xl bg-[#F5F2E8]/60 border border-[#193653]/18 text-sm text-[#193653] focus:outline-none focus:border-[#6AA99A]"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="news-summary"
+                        className="block text-sm font-semibold text-[#193653]"
+                      >
+                        Ringkasan (ID) *
+                      </label>
+                      <textarea
+                        id="news-summary"
+                        rows={2}
+                        value={newsSummary}
+                        onChange={(e) => setNewsSummary(e.target.value)}
+                        className="w-full px-4 py-3 rounded-xl bg-[#F5F2E8]/60 border border-[#193653]/18 text-sm text-[#193653] focus:outline-none focus:border-[#6AA99A]"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="news-summary-en"
+                        className="block text-sm font-semibold text-[#193653]"
+                      >
+                        Ringkasan (EN)
+                      </label>
+                      <textarea
+                        id="news-summary-en"
+                        rows={2}
+                        value={newsSummaryEn}
+                        onChange={(e) => setNewsSummaryEn(e.target.value)}
+                        className="w-full px-4 py-3 rounded-xl bg-[#F5F2E8]/60 border border-[#193653]/18 text-sm text-[#193653] focus:outline-none focus:border-[#6AA99A]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="news-link"
+                      className="block text-sm font-semibold text-[#193653]"
+                    >
+                      URL Artikel Tujuan (Dibuka di Tab Baru) *
+                    </label>
+                    <input
+                      id="news-link"
+                      type="url"
+                      value={newsLink}
+                      onChange={(e) => setNewsLink(e.target.value)}
+                      placeholder="https://..."
+                      className="w-full px-4 py-3 rounded-xl bg-[#F5F2E8]/60 border border-[#193653]/18 text-sm text-[#193653] focus:outline-none focus:border-[#6AA99A]"
+                    />
+                  </div>
+
+                  {/* Thumbnail Upload / URL */}
+                  <div className="rounded-2xl bg-[#F5F2E8]/70 border border-[#193653]/12 p-4 sm:p-5 space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div>
+                        <span className="block text-sm font-semibold text-[#193653]">
+                          Gambar Thumbnail Artikel
+                        </span>
+                        <p className="text-xs text-[#315B75]">
+                          Tempel URL gambar atau unggah file gambar baru dari
+                          perangkat.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col md:flex-row items-start md:items-center gap-4">
+                      <div className="w-28 h-20 rounded-xl bg-white border border-[#193653]/15 overflow-hidden shrink-0 flex items-center justify-center">
+                        {newsThumbnail && isSafeImageSrc(newsThumbnail) ? (
+                          <SafeImage
+                            src={newsThumbnail}
+                            alt="Preview thumbnail artikel"
+                            fallbackLabel={newsSource || 'Artikel'}
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <ImagePlus className="w-6 h-6 text-[#6AA99A]" />
+                        )}
+                      </div>
+
+                      <div className="flex-1 w-full grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                        <div className="sm:col-span-7">
+                          <label htmlFor="news-thumb-url" className="sr-only">
+                            URL Thumbnail Artikel
+                          </label>
+                          <input
+                            id="news-thumb-url"
+                            type="text"
+                            value={
+                              newsThumbnail.startsWith('data:image/')
+                                ? ''
+                                : newsThumbnail
+                            }
+                            onChange={(e) => setNewsThumbnail(e.target.value)}
+                            placeholder={
+                              newsThumbnail.startsWith('data:image/')
+                                ? 'Gambar baru terunggah dari perangkat'
+                                : 'Tempel URL gambar (https://...)'
+                            }
+                            className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#193653]/18 text-sm text-[#193653] focus:outline-none focus:border-[#6AA99A]"
+                          />
+                        </div>
+
+                        <div className="sm:col-span-5">
+                          <input
+                            ref={newsFileInputRef}
+                            id="news-thumb-file"
+                            type="file"
+                            accept="image/*"
+                            onChange={handleNewsPhotoUpload}
+                            className="hidden"
+                          />
+                          <label
+                            htmlFor="news-thumb-file"
+                            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#193653] hover:bg-[#315B75] text-white font-semibold text-xs sm:text-sm cursor-pointer transition-colors min-h-[42px]"
+                          >
+                            <Upload className="w-4 h-4 text-[#D7EF78]" />
+                            <span>
+                              {newsUploading
+                                ? 'Memproses...'
+                                : 'Upload Thumbnail'}
+                            </span>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#D7EF78] hover:bg-[#cbe660] text-[#193653] font-bold text-sm border border-[#193653]/15 cursor-pointer transition-colors min-h-[44px]"
+                  >
+                    <Newspaper className="w-4 h-4" />
+                    <span>Simpan Perubahan Artikel</span>
+                  </button>
+                </form>
+              )}
+
+              <div className="rounded-3xl bg-white border border-[#193653]/12 overflow-hidden shadow-[0_12px_32px_-20px_rgba(25,54,83,0.16)]">
+                <div className="px-6 sm:px-8 py-5 bg-[#EAE5D7] border-b border-[#193653]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <h2 className="font-display font-bold text-xl text-[#193653]">
+                      Daftar 3 Artikel Kurasi Beranda
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[#315B75] mt-0.5">
+                      Klik &ldquo;Edit&rdquo; pada salah satu kartu untuk
+                      mengubah sumber, kategori, judul, ringkasan, atau tautan
+                      artikel.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      resetCuratedNews();
+                      resetNewsForm();
+                      setFeedbackMsg(
+                        'Ke-3 artikel edukasi kurasi dikembalikan ke data awal.'
+                      );
+                    }}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#F5F2E8] text-[#193653] font-semibold text-xs sm:text-sm border border-[#193653]/15 cursor-pointer transition-colors shrink-0 self-start sm:self-auto"
+                  >
+                    <RotateCcw className="w-4 h-4" />
+                    <span>Reset 3 Artikel Default</span>
+                  </button>
+                </div>
+
+                <div className="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {curatedNews.map((item, idx) => (
+                    <article
+                      key={item.id}
+                      className="rounded-3xl bg-[#F5F2E8]/60 border border-[#193653]/12 overflow-hidden flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="h-40 w-full bg-[#EAE5D7] overflow-hidden">
+                          <SafeImage
+                            src={item.thumbnail || item.fallbackImage}
+                            alt={item.title}
+                            fallbackLabel={item.sourceName}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div className="p-5 space-y-2.5">
+                          <div className="flex items-center justify-between gap-2 text-xs">
+                            <span className="font-bold text-[#6AA99A]">
+                              Kartu {idx + 1} · {item.sourceName}
+                            </span>
+                            <span className="px-2 py-0.5 rounded-md bg-white border border-[#193653]/12 font-semibold text-[#193653]">
+                              {item.category}
+                            </span>
+                          </div>
+                          <h3 className="font-display font-bold text-base text-[#193653] leading-snug">
+                            {item.title}
+                          </h3>
+                          <p className="text-xs text-[#315B75] leading-relaxed line-clamp-3">
+                            {item.summary}
+                          </p>
+                          <p className="text-[11px] font-mono text-[#315B75]/80 truncate">
+                            {item.link}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="px-5 pb-5 pt-2">
+                        <button
+                          type="button"
+                          onClick={() => handleStartEditNews(item)}
+                          className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#193653] hover:bg-[#315B75] text-[#D7EF78] text-xs font-bold cursor-pointer transition-colors"
+                        >
+                          <Edit3 className="w-3.5 h-3.5" />
+                          <span>Edit Artikel {idx + 1}</span>
+                        </button>
+                      </div>
+                    </article>
+                  ))}
+                </div>
               </div>
             </div>
           )}
